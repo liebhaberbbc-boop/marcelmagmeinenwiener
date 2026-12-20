@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WER IST AM EHESTEN?! – Chaos Edition</title>
+<meta name="claude:search" content="Interaktives deutsches Partyspiel für Freundesgruppen. Spieler tragen Namen ein, bekommen freche Fragen, Challenges und Wahrheit-oder-Pflicht-Karten, sammeln Chaos-Punkte und nutzen Joker. Dunkles Neon-Design, Soundeffekte. Ähnlich wie Wer würde eher, Trinkspiel, Kings Cup.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--bg:#0b0618;--card:#171030;--tx:#f6f1ff;--mu:#a99cc9;--pk:#ff2e97;--cy:#19f3ff;--li:#b6ff2e;--vi:#9b5cff;--or:#ff8a00;--c:var(--pk);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#3a0f5c55,transparent 50%),radial-gradient(circle at 90% 100%,#00e5ff25,transparent 45%),var(--bg);color:var(--tx);font:800 17px/1.35 Nunito,system-ui,sans-serif;overflow-x:hidden}
+#app{max-width:640px;margin:auto;padding:16px}
+h1,.dsp{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing:.5px}
+h1{font-size:clamp(34px,9vw,54px);line-height:1;margin:18px 0 6px;text-align:center;color:var(--cy);text-shadow:0 0 12px var(--cy),0 0 34px var(--pk);animation:flick 3s infinite}
+h1 span{color:var(--pk);text-shadow:0 0 12px var(--pk),0 0 34px var(--vi)}
+.sub{text-align:center;color:var(--mu);margin:0 0 22px}
+button{font:inherit;color:var(--tx);border:0;cursor:pointer;border-radius:16px;padding:15px 18px;background:#2a1f55;transition:transform .12s,box-shadow .2s}
+button:active{transform:scale(.94)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.big{width:100%;font-family:Bungee,Impact,sans-serif;font-size:20px;padding:18px;margin-top:10px;color:#12001f;background:var(--li);box-shadow:0 0 22px #b6ff2e77}
+.big.pk{background:var(--pk);color:#fff;box-shadow:0 0 22px #ff2e9777}
+.big.cy{background:var(--cy);box-shadow:0 0 22px #19f3ff77}
+.big:disabled{opacity:.35;box-shadow:none}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+input{flex:1;min-width:0;font:inherit;font-size:19px;color:var(--tx);background:#120a2a;border:2px solid var(--vi);border-radius:16px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;min-height:44px}
+.chip{background:#2a1f55;border:2px solid var(--c);border-radius:99px;padding:8px 8px 8px 14px;animation:pop .4s}
+.chip b{margin-left:8px;color:var(--pk);cursor:pointer;padding:4px 8px}
+.seg button{background:#120a2a;border:2px solid #3a2d70}
+.seg button.on{border-color:var(--cy);box-shadow:0 0 16px #19f3ff66;background:#1b1346}
+.seg small{display:block;color:var(--mu);font-weight:600;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mu);font-size:15px}
+.top button{padding:8px 12px}
+.card{--c:var(--pk);position:relative;background:var(--card);border:3px solid var(--c);border-radius:26px;padding:24px 20px;min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 0 30px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 30px color-mix(in srgb,var(--c) 18%,transparent);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.card.shake{animation:shake .6s}
+.tag{align-self:center;font-family:Bungee,Impact,sans-serif;font-size:15px;color:#12001f;background:var(--c);border-radius:99px;padding:6px 14px;margin-bottom:16px}
+.q{font-size:clamp(22px,5.6vw,30px);line-height:1.25;margin:0}
+.q em{font-style:normal;color:var(--c);text-shadow:0 0 12px var(--c)}
+.who{color:var(--cy);margin-top:14px}
+.res{margin-top:16px;padding:12px;border-radius:14px;background:#0003;animation:pop .4s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.grid button{background:#2a1f55;border:2px solid var(--vi)}
+.grid button:hover{border-color:var(--li)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acts button{padding:14px 8px;font-size:16px}
+.x2{color:var(--or);text-align:center;margin-top:8px;animation:flick 1s infinite}
+.ov{position:fixed;inset:0;background:#05020ddd;z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 24px;animation:fade .25s}
+.ov>div{max-width:520px;margin:auto}
+.rk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;border-left:6px solid var(--vi)}
+.rk:first-of-type{border-color:var(--li);box-shadow:0 0 16px #b6ff2e44}
+.rk .n{flex:1}.rk .s{font-family:Bungee,Impact,sans-serif;color:var(--cy);font-size:22px}
+.fx{position:fixed;pointer-events:none;z-index:30;font-size:30px;animation:fly 1.4s ease-out forwards}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes shake{0%,100%{transform:none}15%{transform:translate(-12px,4px) rotate(-2deg)}35%{transform:translate(12px,-4px) rotate(2deg)}55%{transform:translate(-9px,2px)}75%{transform:translate(9px,-2px)}}
+@keyframes flick{0%,100%{opacity:1}92%{opacity:1}94%{opacity:.7}96%{opacity:1}98%{opacity:.8}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div id="app"></div>
+<script>
+const W=["seinen eigenen Geburtstag vergessen?","auf einer Hochzeit den Brautstrauß klauen und wegrennen?","nach zwei Bier die Ex anschreiben?","zur eigenen Beerdigung zu spät kommen?","in einer Sekte landen und es „mega entspannt“ finden?","beim Date furzen und es dem Stuhl in die Schuhe schieben?","versehentlich ein Nacktfoto in den Familienchat schicken?","im Urlaub verhaftet werden?","für 50 € einen Zahn hergeben?","„Bin gleich da“ sagen und noch im Bett liegen?","mit einem Cringe-TikTok viral gehen?","in der Notaufnahme landen, weil er „nur kurz was ausprobieren“ wollte?","einen Döner mit Gabel und Messer essen?","beim Karaoke weinen?","den Chef aus Versehen „Mama“ nennen?","sein Handy in die Toilette fallen lassen?","ein Gruppengeheimnis für einen Döner verraten?","in der Zombie-Apokalypse sterben, weil er ein Selfie macht?","heimlich einen Fanclub für sich selbst gründen?","täglich den eigenen Namen googeln?","beim Mensch-ärgere-dich-nicht ein Brett umwerfen?","einen Heiratsantrag im Stadion machen und abgelehnt werden?","auf dem Klo im Club einschlafen?","sich auf einer Party in den Hund des Gastgebers verlieben?","dem Ex-Chat auf stumm folgen und trotzdem alles lesen?","einen Kebab-Gutschein als Hochzeitsgeschenk machen?"];
+const P_=["{p}: Erzähl die peinlichste Situation deines Lebens. Ungekürzt.","{p}: Zeig das letzte Foto in deiner Galerie. Ohne Ausreden.","{p}: Spiel deine letzte Sprachnachricht laut ab.","{p}: Zeig deinen Suchverlauf von heute oder trink 3 Schlucke.","{p}: Wer hier wäre dein schlimmster Mitbewohner? Begründe.","{p}: Was war dein cringigster Spitzname?","{p}: Lies deine letzte Nachricht an deine Mama vor.","{p}: Welche Lüge erzählst du am häufigsten?","{p}: Dein peinlichster Moment bei einem Date?","{p}: Welches Lied hörst du heimlich und schämst dich dafür?","{p}: Deine größte Red Flag? Alle dürfen nachlegen.","{p}: Zeig das unvorteilhafteste Foto von dir selbst.","{p}: Mach nach, wie du aussiehst, wenn du heimlich furzt.","{p}: Wessen Insta stalkst du am meisten? Name. Jetzt.","{p}: Wofür hast du dich zuletzt so richtig geschämt?","{p}: Welche Person hier hättest du in der Schule nicht gemocht?"];
+const F=["Wer würde dich bei einem Banküberfall als Erstes verraten?","Wer lästert hinter deinem Rücken am meisten?","Wer wäre der schlechteste Trauzeuge?","Wer hat den furchtbarsten Geschmack bei Partnern?","Wen lässt du bei der Zombie-Apokalypse als Erstes zurück?","Wer würde dich für 1000 € verkaufen?","Wer ist der größte Lügner der Gruppe?","Wer nervt im Urlaub am meisten?","Wer ist am eifersüchtigsten?","Wer würde am ehesten was mit deiner Ex anfangen?","Wer kann ein Geheimnis am schlechtesten für sich behalten?","Wer sieht im Schlaf am meisten aus wie eine Leiche?","Wer hat den peinlichsten Insta-Account?","Wer würde im Knast zuerst Boss werden?","Wer wäre der schlimmste Elternteil?","Wer wird in dieser Gruppe zuerst ghosten?"];
+const K=["{p}: Was ist deine größte Angst? Alle raten.","{p}: Wie viele Beziehungen hattest du? Alle tippen, der Nächste gewinnt.","{p}: Was isst du nach einer durchzechten Nacht? Alle raten.","{p}: Wie viel Geld ist gerade auf deinem Konto? Alle tippen.","{p}: Welche Serie hast du heimlich dreimal geschaut?","{p}: Wie viele ungelesene Mails hast du? Alle tippen.","{p}: Was war als Kind dein Traumberuf?","{p}: Wie viele Stunden Bildschirmzeit hattest du gestern? Alle tippen.","{p}: Wen hier würdest du heiraten, ghosten, küssen? Alle raten.","{p}: Was ist dein peinlichstes Hobby?","{p}: Welche Schuhgröße hast du? Alle tippen.","{p}: Was würdest du mit 1 Mio. € als Erstes kaufen?","{p}: Dein Netflix-Guilty-Pleasure? Alle raten.","{p}: Wie alt warst du beim ersten Kuss? Alle tippen."];
+const WP=["Wahrheit: {p}, wen hier findest du am heißesten? Name, jetzt.","Wahrheit: {p}, welche Lüge hast du in dieser Gruppe nie aufgeklärt?","Wahrheit: {p}, was hast du schon mal im Hotel mitgehen lassen?","Wahrheit: {p}, wen aus der Runde rettest du als Letzten aus einem brennenden Haus?","Wahrheit: {p}, was war dein größter Fail im Bett? Kurzfassung reicht.","Wahrheit: {p}, was hast du heute heimlich über {q} gedacht?","Pflicht: {p}, schick deinem letzten Chat-Kontakt ein 🐸. Ohne Erklärung.","Pflicht: {p}, lass {q} einen Satz in deinen WhatsApp-Status schreiben.","Pflicht: {p}, tanze 30 Sekunden zu einem Lied, das {q} aussucht.","Pflicht: {p}, massiere {q} 20 Sekunden lang mit Wellness-Ansage.","Pflicht: {p}, sprich 3 Minuten nur im Flüsterton.","Pflicht: {p}, leck deinen Ellbogen oder trink 3 Schlucke.","Pflicht: {p}, mach {q} einen Heiratsantrag. Mit Kniefall.","Pflicht: {p}, sing den Refrain vom letzten Song, den du gehört hast.","Pflicht: {p}, ruf irgendwen an und sag nur: „Der Fisch ist tot.“","Pflicht: {p}, sprich die nächsten 2 Runden mit fremdem Akzent.","Pflicht: {p}, lass die Gruppe 20 Sekunden dein Handy durchsuchen.","Pflicht: {p}, gesteh {q} deine Gefühle wie in einer Telenovela.","Pflicht: {p}, mach 10 Kniebeugen und jammere wie ein Teenager."];
+const E=["Jeden Tag Pailletten-Overall ODER jeden Tag die Hose verkehrt herum?","Deine Eltern lesen deinen Chatverlauf ODER dein Chef deinen Suchverlauf?","Für immer nach Zwiebeln riechen ODER nach nassem Hund?","Live im Fernsehen furzen ODER zwei Wochen ohne Handy?","Alle Nachrichten an deine Ex veröffentlichen ODER deinen Kontostand?","Mit dem Chef im Aufzug stecken ODER mit deiner Ex?","Ein Date, das nur über Steuern redet ODER eins, das nur schweigt?","Jeden Morgen eine Rede vor 100 Leuten ODER jede Nacht Albträume?","Eine Woche nackt zu Hause ODER eine Woche im Clownkostüm unterwegs?","Deine Freunde sagen dir ehrlich, was sie denken ODER du ihnen?","Karaoke-Duell mit deiner Ex ODER Tanzbattle mit Opa?","Schluss machen per Post-it ODER per TikTok?","Ein Jahr ohne Freunde für 10.000 € ODER ein Jahr nur mit einem Freund, den du hasst?","Dein Homescreen für alle sichtbar ODER deine Galerie eine Minute lang?","Eine Woche mit {q} in einer Hütte ODER mit {r}?","Mit {q} knutschen ODER {r} eine Woche bedienen?","Nie wieder Döner ODER nie wieder Pizza?","Ab jetzt jeden Satz mit „Digga“ beenden ODER mit „Hochachtungsvoll“?"];
+const C=["Alle: Wer zuletzt die Hand auf den Tisch haut, trinkt!","{p} erfindet einen Trinkspruch. Ist er peinlich, gibt’s einen Schluck.","Alle machen {p} reihum ein Kompliment. Wer lacht, trinkt.","Kategorie-Spiel: Pizzabeläge. {p} beginnt. Wer stockt, trinkt.","Daumenkrieg: {p} gegen {q}. Verlierer trinkt 2.","Bis zur nächsten Runde darf {p} nicht „ich“ sagen. Wer’s vergisst, trinkt.","{p} imitiert jemanden aus der Runde. Wer ihn errät, verteilt 2 Schlucke.","Anstarr-Duell: {p} gegen {q}. Wer zuerst lacht, trinkt.","{p} spricht 1 Minute nur in Fragen. Fehler = trinken.","Alle trinken, die schon mal in einen Pool gepinkelt haben.","Alle trinken, die schon mal eine Nachricht an die falsche Person geschickt haben.","Wer seine Ex schon mal gestalkt hat, trinkt.","Wer zuletzt geduscht hat, trinkt.","Wer schon mal ein Geschenk weiterverschenkt hat, trinkt.","Alle nennen reihum ein Land. Wer stockt oder wiederholt, trinkt. {p} startet.","Wer das Handy zuerst in die Hand nimmt, trinkt. GO!","Auf 3 zeigen alle auf die Person mit dem schlechtesten Musikgeschmack. Die trinkt.","Schere, Stein, Papier: {p} gegen alle. Wer verliert, trinkt."];
+const A=["{p} spricht 3 Runden lang wie ein Nachrichtensprecher.","{p} betritt den Raum wie ein Model auf dem Laufsteg. {q} macht die dramatische Musik.","{q} gibt {p} einen neuen Namen für den ganzen Abend.","{p} spielt Pantomime: „Ein Pinguin verliebt sich in einen Toaster“. Alle raten.","{p} hält eine Trauerrede für den letzten Döner.","{p} miaut 1 Minute lang und putzt sich dabei wie eine Katze.","{p} und {q} spielen das erste Date von Mondmensch und Dinosaurier.","{p} macht Werbung für den Inhalt von {q}s Hosentasche.","{p} erklärt eine Minute lang todernst, warum die Erde eine Scheibe ist.","{p} spielt {q}s Ex-Partner im Streitgespräch. 30 Sekunden.","{p} gibt ein Interview als Sternekoch. {q} ist Reporter.","{p} schreit zum Fenster raus: „ICH BIN EIN PFAU!“ Oder 3 Schlucke.","{p} verkauft {q} ein Stück Luft. 40 Sekunden Verkaufsgespräch.","{p} antwortet ab jetzt nur noch in Reimen.","{p} tauscht ein Kleidungsstück mit {q} für die ganze Runde.","{p} hält die Dankesrede für den Oscar „Schlechtester bester Freund“.","{p} macht ein Gruppenfoto im Stil eines Familienporträts von 1890."];
+const S=["Wer würde am ehesten mit dem Ex eines Freundes im Bett landen?","Wer hat schon mal jemanden geghostet und fühlt sich dabei großartig?","Wer wird in 5 Jahren die peinlichste Mutter oder der peinlichste Vater?","{p}: Nenne den Namen in deinem Handy, den du am meisten bereust.","{p}: Lies deine letzte Suchanfrage über dich selbst vor.","{p}: Schick deinem letzten Chat-Kontakt „Wir müssen reden.“ und zeig die Antwort.","{p}: Zeig deine letzten 5 Chats. Jeder darf einen Kommentar abgeben.","{p}: Lass {q} deinen Kontostand vorlesen.","{p}: Sag, wen hier du am wenigsten leiden kannst. Mit Begründung.","Alle schreiben anonym auf, was an {p} nervt. {p} liest alles vor.","{p}: Erlaube {q}, ein Foto aus deiner Galerie in die Gruppe zu schicken.","{p}: Beichte die schlimmste Lüge dieses Jahres. Zu harmlos = 3 Schlucke.","Wer würde am ehesten für Geld seine eigene Mutter verpetzen?"];
+const R=["{p} ist offiziell ein wandelndes Chaos.","Klarer Fall: {p} hat’s verdient.","Die Gruppe hat gesprochen. {p}, atme tief durch.","{p} bekommt den Pokal der Schande und verteilt 2 Schlucke.","{p}, widersprich ruhig. Macht es nur schlimmer.","{p} hält jetzt 20 Sekunden eine Verteidigungsrede.","{p} gibt stolz zu: Ja, das bin ich! Alle klatschen.","{p} bestimmt eine Person, die mitzutrinken hat.","{p} macht {q} jetzt eine Liebeserklärung. Sofort.","{p} ruft laut: „ICH BIN SCHULDIG!“","Urteil: {p} trinkt 2 und erzählt die Story dazu.","{p} hat viel Lebenserfahrung. Leider die falsche."];
+const X=[["🍻 ALLE TRINKEN! Auch wenn’s keiner will.","d"],["💰 Doppelte Punkte in der nächsten Runde!","x"],["🏹 Robin Hood: Der Erste gibt dem Letzten 1 Punkt.","rh"],["🎲 Das Schicksal wählt: {p} bekommt +2 Chaos-Punkte!","p2"],["📵 Alle legen das Handy in die Mitte. Wer zuerst zugreift, trinkt!","n"],["🤐 Die nächsten 3 Runden darf niemand lachen. Wer lacht, trinkt!","n"],["⚖️ {p} verurteilt jemanden und legt die Strafe fest.","n"],["🌪️ Alle tauschen die Plätze. Links neben {p} sitzt jetzt der Erzfeind.","n"],["💸 {p} verliert einen Joker!","lj"],["🎁 Joker-Regen: Alle bekommen +1 Joker!","aj"]];
+const CATS={wer:{n:"Wer würde am ehesten?",e:"😂",c:"#ff2e97",t:"v",pre:"Wer würde am ehesten ",L:W},pei:{n:"Peinliche Fragen",e:"💀",c:"#ff8a00",t:"t",L:P_},fre:{n:"Freundschaft zerstören",e:"🔥",c:"#ff3b3b",t:"v",L:F},ken:{n:"Wer kennt wen am besten?",e:"🤡",c:"#b6ff2e",t:"g",L:K},wp:{n:"Wahrheit oder Pflicht",e:"😈",c:"#9b5cff",t:"t",L:WP},ent:{n:"Unangenehm: Entweder-oder",e:"🧠",c:"#19f3ff",t:"d",L:E},par:{n:"Party-Challenge",e:"🍻",c:"#ffd400",t:"t",L:C},abs:{n:"Komplett absurd",e:"🤪",c:"#ff6bd6",t:"t",L:A},sch:{n:"Noch schlimmer!",e:"😈🔥",c:"#ff0040",t:"t",L:S}};
+const KEYS=["wer","pei","fre","ken","wp","ent","par","abs"];
+const $=s=>document.querySelector(s),pick=a=>a[Math.random()*a.length|0],esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let P=[],mode="g",cur=0,x2=false,mute=false,card=null,last=-1,deck={},ac,rnd=0;
+function snd(t){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const s={pop:[[520,.07],[740,.09]],win:[[523,.1],[659,.1],[784,.1],[1046,.25]],bad:[[220,.2],[165,.35]],esc:[[300,.1],[250,.1],[200,.1],[420,.1],[200,.3]],joker:[[880,.06],[660,.06],[990,.12]],start:[[392,.1],[523,.1],[659,.1],[784,.2]]}[t];let at=ac.currentTime;s.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=t=="esc"||t=="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.07,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+d);at+=d})}catch(e){}}
+function fx(list){for(let i=0;i<26;i++){const e=document.createElement("div");e.className="fx";e.textContent=pick(list);e.style.left=(30+Math.random()*40)+"vw";e.style.top="45vh";e.style.setProperty("--dx",(Math.random()*90-45)+"vw");e.style.setProperty("--dy",(Math.random()*-70-5)+"vh");e.style.setProperty("--r",(Math.random()*720-360)+"deg");document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}}
+function setup(){const ok=P.length>=2;$("#app").innerHTML=`<h1>WER IST<br><span>AM EHESTEN?!</span></h1><p class="sub">🔥 Chaos Edition 🔥<br>Namen eintragen, Finger bereithalten, Freundschaften testen.</p>
+<div class="row"><input id="nm" maxlength="14" placeholder="Name eingeben…" autocomplete="off"><button class="big cy" style="width:auto;margin:0;flex:0 0 auto" onclick="addP()">＋</button></div>
+<div class="chips">${P.map((p,i)=>`<span class="chip" style="--c:${["#ff2e97","#19f3ff","#b6ff2e","#ff8a00","#9b5cff"][i%5]}">${esc(p.n)}<b onclick="delP(${i})">✕</b></span>`).join("")||'<span style="color:var(--mu)">Noch keine Opfer… äh, Spieler.</span>'}</div>
+<div class="row seg"><button class="${mode=="g"?"on":""}" onclick="mode='g';setup()">👥 Gruppenmodus<small>Zufällige Opfer</small></button><button class="${mode=="t"?"on":""}" onclick="mode='t';setup()">🎤 Reihum<small>Jeder kommt dran</small></button></div>
+<button class="big" ${ok?"":"disabled"} onclick="start()">${ok?"LOS GEHT’S! 🚀":"Mindestens 2 Spieler"}</button>`;
+$("#nm").addEventListener("keydown",e=>{if(e.key=="Enter")addP()})}
+function addP(){const v=$("#nm").value.trim();if(!v)return;if(P.some(p=>p.n.toLowerCase()==v.toLowerCase())||P.length>=12)return $("#nm").select();P.push({n:v,s:0,j:2});snd("pop");setup();$("#nm").focus()}
+function delP(i){P.splice(i,1);setup()}
+function start(){P.forEach(p=>{p.s=0;p.j=2});deck={};cur=0;rnd=0;x2=false;snd("start");fx(["🎉","🔥","🍻","💀","😈"]);nextCard()}
+function draw(k){if(!deck[k]||!deck[k].length)deck[k]=[...CATS[k].L].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);return deck[k].pop()}
+function others(p,n){const o=P.filter(x=>x!==p).sort(()=>Math.random()-.5);return o.slice(0,n)}
+function build(k,txt,p){const [q,r]=others(p,2);const nm=x=>`<em>${esc((x||p).n)}</em>`;let t=txt;const c=CATS[k];if(c.pre)t=c.pre+t;t=esc(t).replace(/\{p\}/g,nm(p)).replace(/\{q\}/g,nm(q)).replace(/\{r\}/g,nm(r||q));
+let ty=c.t;if(k=="sch")ty=/^Wer /.test(txt)?"v":"t";return{k,t,ty,p,done:false,res:""}}
+function target(){if(mode=="t")return P[cur%P.length];let i;do{i=Math.random()*P.length|0}while(P.length>1&&i==last);last=i;return P[i]}
+function nextCard(k,fresh){k=k||pick(KEYS);const p=target();card=build(k,draw(k),p);rnd++;view(fresh)}
+function more(){const p=card.p;card=build("sch",draw("sch"),p);snd("bad");view("shake")}
+function surprise(){const p=target();const k=pick(["par","abs","wp","pei","sch"]);card=build(k,draw(k),p);card.t="🎲 "+card.t;snd("pop");fx(["🎲","✨","❓"]);view()}
+function esk(){const [t,e]=pick(X);const p=pick(P);let msg=t.replace("{p}",`<em>${esc(p.n)}</em>`);
+if(e=="x")x2=true;if(e=="rh"){const s=[...P].sort((a,b)=>b.s-a.s);if(s[0].s>s[s.length-1].s){s[0].s--;s[s.length-1].s++;msg+=`<br><small>${esc(s[0].n)} → ${esc(s[s.length-1].n)}</small>`}else msg+="<br><small>Alle gleich. Fies.</small>"}
+if(e=="p2")p.s+=2;if(e=="lj")p.j=Math.max(0,p.j-1);if(e=="aj")P.forEach(x=>x.j++);
+card={k:"esk",t:msg,ty:"e",p,done:true,res:""};snd("esc");fx(["🌪️","🔥","💥","🍻","⚡"]);view("shake")}
+function view(an){const c=CATS[card.k]||{n:"ZUFÄLLIGE ESKALATION",e:"🌪️",c:"#ff0040"};const p=card.p;
+const turn=mode=="t"?`<div class="who">🎤 ${esc(P[cur%P.length].n)} ist dran</div>`:"";
+let body="";
+if(!card.done){if(card.ty=="v")body=`<button class="big" onclick="pickW(0)">🗳️ Auflösen: Wer hat die meisten Stimmen?</button>`;
+else if(card.ty=="g")body=`<button class="big" onclick="pickW(1)">🏆 Wer lag am nächsten dran?</button>`;
+else body=`<div class="acts"><button style="background:#1d6b2f" onclick="doneT()">✅ Erledigt (+2)</button><button ${p.j?"":"disabled style='opacity:.35'"} style="background:#6b3fd0" onclick="joker()">🃏 Joker (${p.j})</button><button style="grid-column:span 2;background:#7a1530" onclick="chicken()">🐔 Feige Sau: trinken &amp; −1</button></div>`}
+else body=`${card.res?`<div class="res">${card.res}</div>`:""}<button class="big cy" onclick="nxt()">Nächste Karte ▶</button>`;
+const dt=card.ty=="d"?`<div class="who">Alle entscheiden gleichzeitig (Finger links/rechts). Minderheit trinkt 🍻<br>Begründen muss: <em>${esc(p.n)}</em></div>`:"";
+$("#app").innerHTML=`<div class="top"><span class="dsp">Runde ${rnd}</span><span><button onclick="board()">🏆 Rangliste</button> <button onclick="mute=!mute;this.textContent=mute?'🔇':'🔊'">${mute?"🔇":"🔊"}</button></span></div>
+<div class="card ${an=="shake"?"shake":""}" style="--c:${c.c}"><div class="tag">${c.e} ${c.n}</div><p class="q">${card.t}</p>${dt}${card.ty=="v"||card.ty=="g"?turn:""}<div id="slot"></div></div>
+${x2?'<div class="x2 dsp">⚡ NÄCHSTE PUNKTE ZÄHLEN DOPPELT ⚡</div>':""}${body}
+${card.done&&card.k!="esk"?"":'<div id="grid"></div>'}
+<div class="acts" style="margin-top:14px"><button onclick="more()" style="background:#7a0030">😈 Noch schlimmer!</button><button onclick="esk()" style="background:#7a3a00">🌪️ Zufällige Eskalation</button><button onclick="surprise()" style="grid-column:span 2;background:#2b2f8f">🎲 Überraschungsaufgabe</button></div>
+<button style="width:100%;margin-top:10px;background:none;color:var(--mu)" onclick="finish()">Spiel beenden 🏁</button>`}
+function pickW(g){const list=g?P.filter(x=>x!==card.p):P;$("#grid").innerHTML=`<div class="grid">${list.map(x=>`<button onclick="award('${P.indexOf(x)}',${g})">${esc(x.n)}</button>`).join("")}</div>`;snd("pop")}
+function award(i,g){const w=P[i];const pts=(x2?2:1)*(g?2:1);x2=false;w.s+=pts;card.done=true;
+if(g){card.res=`🏆 <em>${esc(w.n)}</em> kennt ${esc(card.p.n)} am besten. +${pts} Punkte!`;snd("win");fx(["🏆","🎉","🤡"])}
+else{const [q]=others(w,1);card.res=`💀 ${esc(pick(R)).replace(/\{p\}/g,`<b>${esc(w.n)}</b>`).replace(/\{q\}/g,`<b>${esc((q||w).n)}</b>`)}<br><small>+${pts} Chaos-Punkt${pts>1?"e":""}</small>`;snd("bad");fx(["💀","🤡","🔥","😂"])}
+view("shake")}
+function doneT(){const n=x2?4:2;x2=false;card.p.s+=n;card.done=true;card.res=`✅ ${esc(card.p.n)} liefert! +${n} Punkte.`;snd("win");fx(["✅","🎉","🔥"]);view()}
+function joker(){card.p.j--;card.done=true;card.res=`🃏 ${esc(card.p.n)} zieht den Joker. Aufgabe übersprungen, keine Punkte.`;snd("joker");fx(["🃏"]);view()}
+function chicken(){card.p.s=Math.max(0,card.p.s-1);card.done=true;card.res=`🐔 ${esc(card.p.n)} ist ein Feigling und trinkt 3 Schlucke. −1 Punkt.`;snd("bad");fx(["🐔","🍻"]);view("shake")}
+function nxt(){if(mode=="t")cur++;nextCard()}
+function rank(){return[...P].sort((a,b)=>b.s-a.s)}
+function board(){const o=document.createElement("div");o.className="ov";o.innerHTML=`<div><h1 style="font-size:34px">RANGLISTE</h1><p class="sub">Je mehr Chaos-Punkte, desto größer das Chaos 😈</p>${rank().map((p,i)=>`<div class="rk"><span style="font-size:26px">${["👑","🥈","🥉"][i]||"💩"}</span><span class="n">${esc(p.n)}<br><small style="color:var(--mu)">🃏 ${p.j} Joker</small></span><span class="s">${p.s}</span></div>`).join("")}<button class="big cy" onclick="this.closest('.ov').remove()">Weiterspielen</button></div>`;document.body.appendChild(o)}
+function finish(){const r=rank();const T=["Chaos-König/in 👑","Vizechaot/in","Bronze-Bengel","Mitläufer/in"];
+$("#app").innerHTML=`<h1>GAME<br><span>OVER</span></h1><p class="sub">${r.length&&r[0].s?`👑 ${esc(r[0].n)} ist das größte Chaos der Gruppe!`:"Alle gleich schlimm."}</p>${r.map((p,i)=>`<div class="rk"><span style="font-size:26px">${["👑","🥈","🥉"][i]||"💩"}</span><span class="n">${esc(p.n)}<br><small style="color:var(--mu)">${T[Math.min(i,3)]}</small></span><span class="s">${p.s}</span></div>`).join("")}<button class="big" onclick="start()">Nochmal! 🔁</button><button class="big pk" onclick="setup()">Spieler ändern</button>`;snd("win");fx(["👑","🎉","🍻","🔥","💀"])}
+setup();
+</script></body></html>
